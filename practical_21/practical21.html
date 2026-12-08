@@ -1,0 +1,73 @@
+HTML code: 
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<title>College Event</title>  
+<link rel="preload" as="image" href="event.webp">  
+<link rel="stylesheet" href="style.css">  
+</head>  
+<body>  
+<header>  
+<h1>College Annual Fest 2026</h1>  
+<p>Join us for music, dance and fun!</p>  
+</header>  
+<main>  
+<section class="event">  
+<img src="event.webp" alt="College annual fest"  
+width="600" height="350" loading="lazy">  
+<h2>Annual Cultural Event</h2>  
+<p>Enjoy exciting performances and activities.</p>  
+<video controls preload="none" width="100%">  
+<source src="event.mp4" type="video/mp4">  
+Your browser does not support video.  
+</video>  
+</section>  
+</main> 
+  <footer>  
+    <p>© 2026 ABC College</p>  
+</footer>  
+  
+</body>  
+</html> 
+ 
+External css stylesheet: 
+ 
+Style.css  
+  
+*{  
+    box-sizing: border-box;  
+}  
+  
+body {  
+    margin: 0;  
+    font-family: Arial, sans-serif;  
+    text-align: center;  
+}  
+  
+header, footer {  
+    background: navy;  
+    color: white;  
+    padding: 20px;  
+}  
+  
+.event {  
+    max-width: 700px;  
+    margin: 30px auto;  
+    padding: 20px;  
+}  
+  
+img, video {  
+    max-width: 100%;  
+    height: auto;  
+    border-radius: 10px;  
+}  
+  
+@media (max-width: 600px) {  
+    .event {  
+        margin: 10px;  
+        padding: 10px;  
+    } 
+}
+    
