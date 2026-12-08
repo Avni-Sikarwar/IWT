@@ -1,0 +1,404 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8" /> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+<title>Chitkara Student Portal</title> 
+<style> 
+:root { --bg: #f4f6f9; --surface: #ffffff; --text: #18202c; --muted: #4b5563; --primary: #1d4ed8; --primary-hover: #1e3a8a; --border: #cbd5e1; --focus: #0f172a; --ok-bg: #ecfdf5; --ok-text: #065f46; --err-bg: #fef2f2; --err-text: #991b1b; 
+} 
+* { box-sizing: border-box; } 
+body { 
+margin: 0; 
+font-family: system-ui, -apple-system, sans-serif; 
+background: var(--bg); 
+color: var(--text); 
+line-height: 1.55; 
+} 
+.skip-link { 
+position: absolute;
+   left: -9999px; 
+      top: 0; 
+      background: var(--primary); 
+      color: #ffffff; 
+      padding: 10px 16px; 
+      font-weight: 600; 
+      text-decoration: none; 
+      z-index: 100; 
+    } 
+  
+    .skip-link:focus { 
+      left: 12px; 
+      top: 12px; 
+      border-radius: 6px; 
+      outline: 3px solid var(--focus); 
+    } 
+  
+    :focus-visible { 
+      outline: 3px solid var(--primary); 
+      outline-offset: 2px; 
+    } 
+  
+    header { 
+      background: var(--surface); 
+      border-bottom: 1px solid var(--border); 
+    } 
+  
+    .nav-wrap { 
+      max-width: 920px; 
+      margin: 0 auto; 
+      padding: 14px 20px; 
+      display: flex; 
+      flex-wrap: wrap; 
+      align-items: center; 
+      justify-content: space-between; 
+      gap: 12px; 
+    } 
+  
+    .brand { 
+      font-weight: 700; 
+      font-size: 1.05rem; 
+      color: var(--text); 
+      text-decoration: none; 
+    }
+   nav ul { 
+      list-style: none; 
+      margin: 0; 
+      padding: 0; 
+      display: flex; 
+      gap: 8px; 
+      flex-wrap: wrap; 
+    } 
+  
+    nav a { 
+      display: inline-block; 
+      text-decoration: none; 
+      color: var(--text); 
+      font-weight: 600; 
+      font-size: 0.92rem; 
+      padding: 7px 12px; 
+      border-radius: 6px; 
+    } 
+  
+    nav a:hover { 
+      background: #e0e7ff; 
+      color: var(--primary-hover); 
+    } 
+  
+    main { 
+      max-width: 920px; 
+      margin: 24px auto; 
+      padding: 0 20px 40px; 
+      display: grid; 
+      gap: 20px; 
+    } 
+  
+    .card { 
+      background: var(--surface); 
+      border: 1px solid var(--border); 
+      border-radius: 10px; 
+      padding: 20px 22px; 
+    } 
+  
+    .profile-header { 
+      display: flex; 
+      align-items: center; 
+      gap: 14px
+        flex-wrap: wrap; 
+    } 
+  
+    .avatar-img { 
+      width: 52px; 
+      height: 52px; 
+      border-radius: 50%; 
+      flex-shrink: 0; 
+    } 
+  
+    h1, h2 { margin: 0 0 6px; } 
+    h1 { font-size: 1.35rem; } 
+    h2 { font-size: 1.15rem; } 
+    .sub { color: var(--muted); margin: 0 0 16px; font-size: 0.92rem; } 
+  
+    .grid-2 { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+      gap: 12px; 
+    } 
+  
+    .item { 
+      border: 1px solid var(--border); 
+      border-radius: 8px; 
+      padding: 12px 14px; 
+    } 
+  
+    .item-title { 
+      display: block; 
+      font-weight: 700; 
+      margin-bottom: 4px; 
+    } 
+  
+    .item-meta { 
+      color: var(--muted); 
+      font-size: 0.88rem; 
+    } 
+  
+    .field { margin-bottom: 14px; } 
+  
+    label { 
+      display: block; 
+      font-size: 0.92rem; 
+      font-weight: 600;
+        margin-bottom: 5px; 
+    } 
+  
+    .hint { 
+      display: block; 
+      color: var(--muted); 
+      font-size: 0.82rem; 
+      margin-top: 4px; 
+    } 
+  
+    input, select, textarea { 
+      width: 100%; 
+      padding: 9px 11px; 
+      border: 1px solid #64748b; 
+      border-radius: 7px; 
+      font: inherit; 
+      background: #ffffff; 
+      color: var(--text); 
+    } 
+  
+    [aria-invalid="true"] { 
+      border-color: var(--err-text); 
+      background: #fffafa; 
+    } 
+  
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; } 
+  
+    button { 
+      border: 2px solid transparent; 
+      border-radius: 7px; 
+      padding: 9px 16px; 
+      font: inherit; 
+      font-weight: 600; 
+      cursor: pointer; 
+    } 
+  
+    .btn-primary { 
+      background: var(--primary); 
+      color: #ffffff; 
+    } 
+  
+    .btn-primary:hover { 
+      background: var(--primary-hover); 
+    }
+   .btn-ghost { 
+      background: #e2e8f0; 
+      color: var(--text); 
+      border-color: #94a3b8; 
+    } 
+  
+    .btn-ghost:hover { 
+      background: #cbd5e1; 
+    } 
+  
+    .feedback { 
+      margin-top: 14px; 
+      padding: 11px 14px; 
+      border-radius: 8px; 
+      font-size: 0.92rem; 
+      display: none; 
+    } 
+  
+    .feedback.ok { 
+      display: block; 
+      background: var(--ok-bg); 
+      color: var(--ok-text); 
+      border: 1px solid #059669; 
+    } 
+  
+    .feedback.err { 
+      display: block; 
+      background: var(--err-bg); 
+      color: var(--err-text); 
+      border: 1px solid #dc2626; 
+    } 
+  
+    footer { 
+      max-width: 920px; 
+      margin: 0 auto 28px; 
+      padding: 0 20px; 
+      color: var(--muted); 
+      font-size: 0.88rem; 
+    } 
+  </style> 
+</head> 
+<body> 
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header> 
+    <div class="nav-wrap"> 
+      <a href="#main-content" class="brand">Chitkara Student Portal</a> 
+      <nav aria-label="Primary navigation"> 
+        <ul> 
+          <li><a href="#overview">Overview</a></li> 
+          <li><a href="#courses">Courses</a></li> 
+          <li><a href="#request">Help Desk</a></li> 
+        </ul> 
+      </nav> 
+    </div> 
+  </header> 
+  
+  <main id="main-content" tabindex="-1"> 
+    <section id="overview" class="card" aria-labelledby="overview-heading"> 
+      <div class="profile-header"> 
+        <img 
+          class="avatar-img" 
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 
+64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231d4ed8'/%3E%3Ctext x='32' y='40' font
+size='24' font-family='sans-serif' font-weight='bold' fill='%23ffffff' text
+anchor='middle'%3EA%3C/text%3E%3C/svg%3E" 
+          alt="Student avatar badge showing initial A on a blue circle" 
+        /> 
+        <div> 
+          <h1 id="overview-heading">Welcome back, Avni Sikarwar</h1> 
+          <p class="sub" style="margin-bottom: 0;">Fall Term · Student ID: 2610990082 · Good 
+Standing</p> 
+        </div> 
+      </div> 
+  
+      <div class="grid-2" style="margin-top: 16px;"> 
+        <article class="item"> 
+          <span class="item-title">Next Class</span> 
+          <span class="item-meta">SPC · 4:20 PM · Room 104</span> 
+        </article> 
+        <article class="item"> 
+          <span class="item-title">Upcoming Task</span> 
+          <span class="item-meta">Lab File Submission · Due Friday, 11:59 PM</span> 
+        </article> 
+        <article class="item"> 
+          <span class="item-title">Academic Advisor</span> 
+          <span class="item-meta">Dr. Abhishek Khanna · Office Hours Thu 2–4 PM</span>
+              </article> 
+      </div> 
+    </section> 
+  
+    <section id="courses" class="card" aria-labelledby="courses-heading"> 
+      <h2 id="courses-heading">Enrolled Courses</h2> 
+      <p class="sub">Current standing and credit load for active modules.</p> 
+      <div class="grid-2"> 
+        <article class="item"> 
+          <span class="item-title">SPC · Structured Programming &amp; Computing</span> 
+          <span class="item-meta">Current grade: 94% · 4 Credits</span> 
+        </article> 
+        <article class="item"> 
+          <span class="item-title">WEB101 · Web Foundations</span> 
+          <span class="item-meta">Current grade: 91% · 3 Credits</span> 
+        </article> 
+      </div> 
+    </section> 
+  
+    <section id="request" class="card" aria-labelledby="request-heading"> 
+      <h2 id="request-heading">Submit a Support Request</h2> 
+      <p class="sub">Request help with registration, lab files, or portal access.</p> 
+  
+      <form id="supportForm" novalidate> 
+        <div class="field"> 
+          <label for="topic">Topic (required)</label> 
+          <select id="topic" name="topic" required aria-describedby="topic-hint"> 
+            <option value="">Choose a topic</option> 
+            <option value="Course Registration">Course Registration</option> 
+            <option value="Lab &amp; Grading">Lab File or Grading</option> 
+            <option value="Portal Access">Portal or Account Access</option> 
+          </select> 
+          <span id="topic-hint" class="hint">Select the desk best suited to your question.</span> 
+        </div> 
+  
+        <div class="field"> 
+          <label for="details">Message (required)</label> 
+          <textarea 
+            id="details" 
+            name="details" 
+            rows="3" 
+            required 
+            aria-describedby="details-hint" 
+          ></textarea>
+            <span id="details-hint" class="hint">Include your course code, room, or lab number if 
+relevant.</span> 
+        </div> 
+  
+        <div class="actions"> 
+          <button type="submit" class="btn-primary">Send Request</button> 
+          <button type="reset" class="btn-ghost" id="clearBtn">Clear Form</button> 
+        </div> 
+  
+        <div id="feedback" class="feedback" role="alert" aria-live="assertive"></div> 
+      </form> 
+    </section> 
+  </main> 
+  
+  <footer> 
+    <p>Chitkara Student Portal · Student ID: 2610990082 · Accessible Campus Interface</p> 
+  </footer> 
+  
+  <script> 
+    const form = document.getElementById("supportForm"); 
+    const topicEl = document.getElementById("topic"); 
+    const detailsEl = document.getElementById("details"); 
+    const feedback = document.getElementById("feedback"); 
+    const clearBtn = document.getElementById("clearBtn"); 
+  
+    function clearValidity() { 
+      topicEl.setAttribute("aria-invalid", "false"); 
+      detailsEl.setAttribute("aria-invalid", "false"); 
+      feedback.className = "feedback"; 
+      feedback.textContent = ""; 
+    } 
+  
+    function showFeedback(message, type) { 
+      feedback.textContent = message; 
+      feedback.className = `feedback ${type}`; 
+    } 
+  
+    form.addEventListener("submit", (event) => { 
+      event.preventDefault(); 
+      clearValidity(); 
+  
+      const topic = topicEl.value.trim(); 
+      const details = detailsEl.value.trim();
+        if (!topic && !details) { 
+        topicEl.setAttribute("aria-invalid", "true"); 
+        detailsEl.setAttribute("aria-invalid", "true"); 
+        showFeedback("Select a topic and enter a message before submitting.", "err"); 
+        topicEl.focus(); 
+        return; 
+      } 
+  
+      if (!topic) { 
+        topicEl.setAttribute("aria-invalid", "true"); 
+        showFeedback("Please choose a support topic.", "err"); 
+        topicEl.focus(); 
+        return; 
+      } 
+  
+      if (!details) { 
+        detailsEl.setAttribute("aria-invalid", "true"); 
+        showFeedback("Please enter a brief message describing your request.", "err"); 
+        detailsEl.focus(); 
+        return; 
+      } 
+  
+      showFeedback( 
+        `Request logged under "${topic}" for Student ID 2610990082. Student services responds 
+within 1 business day.`, 
+        "ok" 
+      ); 
+      form.reset(); 
+    }); 
+  
+    clearBtn.addEventListener("click", () => { 
+      clearValidity(); 
+      topicEl.focus(); 
+    }); 
+  </script> 
+</body> 
+</html>
