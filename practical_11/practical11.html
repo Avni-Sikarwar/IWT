@@ -1,0 +1,121 @@
+External css: 
+:root 
+{    
+accent: #0f766e;    
+ink: #1e293b;    
+muted: hsl(215, 16%, 42%);    
+surface: rgb(255, 255, 255);    
+border: #cbd5e1;  
+} 
+/* Type (element) selector */  
+body 
+{    
+margin: 0;    
+font-family: Georgia, "Times New Roman", serif;   font-size: 16px;   line-height: 1.65;   color: 
+var(ink);    
+background-color: #f1f5f9;  
+} 
+/* Class selector & responsive units */  
+.wrapper  
+{    
+width: 90%;    
+max-width: 780px;    
+margin: 3vw auto;  
+} 
+.box  
+{    
+background: var(surface);   
+border: 1px solid var(border);    
+border-radius: 10px;    
+padding: 1.5rem;    
+margin-bottom: 1.25rem;  
+} 
+/* ID selector */  
+#main-heading 
+{   
+margin: 0.35rem 0 0.5rem;   
+font-family: "Trebuchet MS", sans-serif;   font-size: 1.9rem;   letter-spacing: -0.02em;    
+color: var(accent);  
+}
+/* Descendant & child selectors */  
+.concept-list li  
+{    
+margin-bottom:  
+0.5rem;  
+} 
+.concept-list > li > strong  
+{   
+text-transform: uppercase;    
+font-size: 0.85rem;    
+letter-spacing: 0.05em;    
+color: #0f172a;  
+} 
+/* Attribute selector */ a[href^="https"] {   color: #0f766e;   font-weight: 600; } 
+Html Code: 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8" /> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+<title>CSS Styling Demo</title> 
+<!-- External CSS --> 
+<link rel="stylesheet" href="styles.css" /> 
+<!-- Internal CSS --> 
+<style> 
+h2 { 
+margin-top: 0; 
+font-family: system-ui, -apple-system, sans-serif; 
+font-size: 1.25rem; 
+border-bottom: 2px solid #e2e8f0; 
+padding-bottom: 0.4rem; 
+} 
+.badge { 
+display: inline-block; 
+padding: 0.2rem 0.65rem; 
+font-family: system-ui, sans-serif; 
+font-size: 0.78rem; 
+font-weight: 700; 
+border-radius: 999px; 
+background-color: #ccfbf1;
+    color: #115e59; 
+    } 
+  
+    .caption { 
+      color: var(--muted); 
+      font-style: italic; 
+    } 
+  </style> 
+</head> 
+<body> 
+  <div class="wrapper"> 
+    <header class="box"> 
+      <span class="badge">HTML + CSS</span> 
+      <h1 id="main-heading">Styling a Webpage with CSS</h1> 
+      <p class="caption"> 
+        Combining <span style="color: #b45309; font-style: normal; font-weight: 700; text
+decoration: underline;">inline CSS</span> with internal and external stylesheets. 
+      </p> 
+    </header> 
+  
+    <main class="box"> 
+      <h2>Demonstrated CSS Features</h2> 
+      <ul class="concept-list"> 
+        <li><strong>Selectors:</strong> Element (<code>body</code>, <code>h2</code>), 
+class (<code>.box</code>), ID (<code>#main-heading</code>), child (<code>.concept-list 
+&gt; li &gt; strong</code>), and attribute (<code>a[href^="https"]</code>).</li> 
+        <li><strong>Colors:</strong> Hex (<code>#0f766e</code>), <code>rgb()</code>, and 
+<code>hsl()</code> values.</li> 
+        <li><strong>Units:</strong> Fixed (<code>px</code>), root-relative 
+(<code>rem</code>), percentage (<code>%</code>), and viewport width 
+(<code>vw</code>).</li> 
+        <li><strong>Typography &amp; Text:</strong> Serif and sans-serif font stacks, size, line 
+height, letter spacing, uppercase transform, italics, and underline.</li> 
+      </ul> 
+      <p> 
+        Read more on <a href="https://developer.mozilla.org/en-US/docs/Web/CSS">MDN CSS 
+Reference</a>. 
+      </p> 
+    </main> 
+  </div> 
+</body> 
+</html> 
