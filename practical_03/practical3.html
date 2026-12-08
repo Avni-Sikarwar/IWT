@@ -1,0 +1,221 @@
+ <!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Computer Science Department</title> 
+  <style> 
+    :root { 
+      --bg: #f4f7fb; 
+      --surface: #ffffff; 
+      --ink: #162032; 
+      --muted: #526075; 
+      --accent: #2563eb; 
+      --accent-soft: #eff6ff; 
+      --border: #dde5f0; 
+    } 
+  
+    * { 
+      box-sizing: border-box; 
+    } 
+  
+    body { 
+      margin: 0; 
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans
+serif; 
+      background: var(--bg); 
+      color: var(--ink); 
+      line-height: 1.6; 
+    } 
+  
+    header { 
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%); 
+      color: #ffffff; 
+      padding: 2.5rem 1.5rem; 
+      text-align: center; 
+    } 
+  
+    header h1 { 
+   
+ 
+10 
+ 
+      margin: 0 0 0.4rem; 
+      font-size: 2rem; 
+      letter-spacing: -0.02em; 
+    } 
+  
+    header p { 
+      margin: 0; 
+      color: #dbeafe; 
+      font-size: 1.05rem; 
+    } 
+  
+    nav { 
+      background: var(--surface); 
+      border-bottom: 1px solid var(--border); 
+      display: flex; 
+      justify-content: center; 
+      gap: 0.75rem; 
+      padding: 0.75rem 1rem; 
+      position: sticky; 
+      top: 0; 
+    } 
+  
+    nav a { 
+      position: relative; 
+      text-decoration: none; 
+      color: var(--ink); 
+      font-weight: 600; 
+      padding: 0.4rem 0.85rem; 
+      border-radius: 6px; 
+      transition: background 0.2s ease, color 0.2s ease; 
+    } 
+  
+    nav a::after { 
+      content: ""; 
+      position: absolute; 
+      left: 0.85rem; 
+      right: 0.85rem; 
+      bottom: 0.15rem; 
+      height: 2px; 
+      background: var(--accent); 
+      transform: scaleX(0); 
+      transform-origin: center; 
+      transition: transform 0.2s ease; 
+    } 
+   
+ 
+11 
+ 
+  
+    nav a:hover { 
+      background: var(--accent-soft); 
+      color: var(--accent); 
+    } 
+  
+    nav a:hover::after { 
+      transform: scaleX(1); 
+    } 
+  
+    main { 
+      max-width: 860px; 
+      margin: 2rem auto; 
+      padding: 0 1.25rem; 
+      display: grid; 
+      gap: 1.5rem; 
+    } 
+  
+    section, aside { 
+      background: var(--surface); 
+      border: 1px solid var(--border); 
+      border-radius: 12px; 
+      padding: 1.5rem; 
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); 
+    } 
+  
+    h2 { 
+      margin-top: 0; 
+      font-size: 1.3rem; 
+      color: #0f172a; 
+      border-left: 4px solid var(--accent); 
+      padding-left: 0.65rem; 
+    } 
+  
+    article { 
+      background: #f8fafc; 
+      border: 1px solid #e2e8f0; 
+      border-left: 3px solid var(--accent); 
+      border-radius: 8px; 
+      padding: 1rem 1.15rem; 
+      margin-top: 1rem; 
+      transition: transform 0.18s ease, box-shadow 0.18s ease; 
+    } 
+  
+   
+ 
+12 
+ 
+    article:hover { 
+      transform: translateY(-2px); 
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08); 
+    } 
+  
+    article h3 { 
+      margin: 0 0 0.35rem; 
+      font-size: 1.05rem; 
+      color: var(--accent); 
+    } 
+  
+    article p { 
+      margin: 0; 
+      color: var(--muted); 
+    } 
+  
+    aside { 
+      background: var(--accent-soft); 
+      border-color: #bfdbfe; 
+    } 
+  
+    aside p { 
+      margin: 0.4rem 0; 
+    } 
+  
+    footer { 
+      text-align: center; 
+      padding: 1.5rem 1rem; 
+      color: var(--muted); 
+      font-size: 0.9rem; 
+    } 
+  </style> 
+</head> 
+<body> 
+  
+  <header> 
+    <h1>Computer Science Department</h1> 
+    <p>Building software, systems, and research skills</p> 
+  </header> 
+  
+  <nav> 
+    <a href="#about">About</a> 
+    <a href="#news">News</a> 
+    <a href="#contact">Contact</a> 
+   
+ 
+13 
+ 
+  </nav> 
+  
+  <main> 
+    <section id="about"> 
+      <h2>About the Department</h2> 
+      <p>We offer undergraduate and graduate programs in computing and data science.</p> 
+    </section> 
+  
+    <section id="news"> 
+      <h2>Latest News</h2> 
+  
+      <article> 
+        <h3>Fall Semester Academic Calendar</h3> 
+        <p>Find the fall semester calendar posted outside the classes in Turing Block.</p> 
+      </article> 
+  
+      <article> 
+        <h3>Lab Hours Extended</h3> 
+        <p>The student computing lab is now open until midnight on weekdays.</p> 
+      </article> 
+    </section> 
+  
+    <aside id="contact"> 
+      <h2>Quick Info</h2> 
+      <p><strong>Office:</strong> Turing Block, Room 401</p> 
+      <p><strong>Hours:</strong> Mon–Fri, 9:00 AM – 5:00 PM</p> 
+    </aside> 
+  </main> 
+  
+  <footer> 
+    <p>&copy; 2026 Computer Science Department</p> 
+  </footer> 
+  
+</body> 
+</html>
