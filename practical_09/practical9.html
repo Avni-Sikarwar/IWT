@@ -1,0 +1,202 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8" /> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+<title>Student Portal</title> 
+<style> 
+body { 
+margin: 0; 
+font-family: system-ui, -apple-system, sans-serif; 
+background: var(--bg); 
+color: var(--text); 
+line-height: 1.5; 
+} 
+header { 
+background: var(--surface); 
+border-bottom: 1px solid var(--border); 
+position: sticky; 
+top: 0; 
+z-index: 10; 
+} 
+.nav-wrap { 
+max-width: 920px; 
+margin: 0 auto; 
+padding: 14px 20px; 
+display: flex; 
+flex-wrap: wrap; 
+align-items: center; 
+justify-content: space-between; 
+gap: 12px; 
+}
+      .brand { font-weight: 700; font-size: 1.05rem; } 
+  
+    nav { display: flex; gap: 8px; flex-wrap: wrap; } 
+  
+    nav a { 
+      text-decoration: none; 
+      color: var(--muted); 
+      font-weight: 500; 
+      font-size: 0.92rem; 
+      padding: 6px 12px; 
+      border-radius: 6px; 
+    } 
+  
+    nav a:hover, nav a:focus-visible { 
+      background: #eef2ff; 
+      color: var(--primary); 
+      outline: none; 
+    } 
+  
+    main { 
+      max-width: 920px; 
+      margin: 24px auto; 
+      padding: 0 20px 40px; 
+      display: grid; 
+      gap: 20px; 
+    } 
+  
+    .card { 
+      background: var(--surface); 
+      border: 1px solid var(--border); 
+      border-radius: 10px; 
+      padding: 20px 22px; 
+    } 
+  
+    h1, h2 { margin: 0 0 8px; } 
+    h1 { font-size: 1.4rem; } 
+    h2 { font-size: 1.15rem; } 
+    .sub { color: var(--muted); margin: 0 0 16px; font-size: 0.94rem; } 
+  
+    .grid-2 { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+      gap: 12px; 
+    }
+  .item { 
+      border: 1px solid var(--border); 
+      border-radius: 8px; 
+      padding: 12px 14px; 
+    } 
+  
+    .item strong { display: block; margin-bottom: 4px; } 
+    .item span { color: var(--muted); font-size: 0.88rem; } 
+  
+    .field { margin-bottom: 14px; } 
+    label { display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 5px; } 
+  
+    input, select, textarea { 
+      width: 100%; 
+      padding: 9px 11px; 
+      border: 1px solid #c5cedb; 
+      border-radius: 7px; 
+      font: inherit; 
+      background: #fff; 
+    } 
+  
+    input:focus, select:focus, textarea:focus { 
+      outline: 2px solid #93c5fd; 
+      border-color: var(--primary); 
+    } 
+  
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; } 
+  
+    button { 
+      border: none; 
+      border-radius: 7px; 
+      padding: 9px 16px; 
+      font: inherit; 
+      font-weight: 600; 
+      cursor: pointer; 
+    } 
+  
+    .btn-primary { background: var(--primary); color: #fff; } 
+    .btn-primary:hover { background: var(--primary-hover); } 
+    .btn-ghost { background: #eef1f5; color: var(--text); } 
+  
+    .feedback { 
+      margin-top: 14px;
+        padding: 11px 14px; 
+      border-radius: 8px; 
+      font-size: 0.92rem; 
+      display: none; 
+    } 
+  
+    .feedback.ok { display: block; background: var(--ok-bg); color: var(--ok-text); } 
+    .feedback.warn { display: block; background: var(--warn-bg); color: var(--warn-text); } 
+  </style> 
+</head> 
+<body> 
+  <header> 
+    <div class="nav-wrap"> 
+      <div class="brand"> Chitkara Student Portal</div> 
+      <nav aria-label="Primary navigation"> 
+        <a href="#overview">Overview</a> 
+        <a href="#courses">Courses</a> 
+        <a href="#request">Help Desk</a> 
+      </nav> 
+    </div> 
+  </header> 
+  
+  <main> 
+    <section id="overview" class="card"> 
+      <h1>Welcome back, Avni Sikarwar</h1> 
+      <p class="sub">Fall Term · Student ID: 2610990082 · Good Standing</p> 
+      <div class="grid-2"> 
+        <div class="item"> 
+          <strong>Next Class</strong> 
+          <span>Database Systems · 10:30 AM · Room 104</span> 
+        </div> 
+        <div class="item"> 
+          <strong>Upcoming Task</strong> 
+          <span>Lab 4 Submission · Due Friday, 11:59 PM</span> 
+        </div> 
+        <div class="item"> 
+          <strong>Advisor</strong> 
+          <span>Dr. Abhishek Khanna · Office Hours Thu 2–4 PM</span> 
+        </div> 
+      </div> 
+    </section> 
+  
+    <section id="courses" class="card"> 
+      <h2>Enrolled Courses</h2>
+      <p class="sub">Quick status for your current modules.</p> 
+<div class="grid-2"> 
+<div class="item"> 
+<strong>SPC · Structured Programming</strong> 
+<span>Grade so far: 95% · 4 Credits</span> 
+</div> 
+<div class="item"> 
+<strong>MATHS · Linear Algebra</strong> 
+<span>Grade so far: 98% · 4 Credits</span> 
+</div> 
+</div> 
+</section> 
+<section id="request" class="card"> 
+<h2>Submit a Support Request</h2> 
+<p class="sub">Ask about registration, transcripts, or lab access.</p> 
+<form id="supportForm" novalidate> 
+<div class="field"> 
+<label for="topic">Topic</label> 
+<select id="topic" name="topic" required> 
+<option value="">Choose a topic</option> 
+<option value="Course Registration">Course Registration</option> 
+<option value="Transcript / ID">Transcript or Student ID</option> 
+<option value="Lab Access">Lab or Portal Access</option> 
+</select> 
+</div> 
+<div class="field"> 
+<label for="details">Message</label> 
+<textarea id="details" name="details" rows="3" placeholder="Write a short note with 
+any relevant course code..." required></textarea> 
+</div> 
+<div class="actions"> 
+<button type="submit" class="btn-primary">Send Request</button> 
+<button type="reset" class="btn-ghost" id="clearBtn">Clear</button> 
+</div> 
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div> 
+</form> 
+</section> 
+</main> 
+</body> 
+</html> 
